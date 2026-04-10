@@ -1,0 +1,60 @@
+$font-sm: 0.85rem;
+$font-md: 1rem;
+$font-xl: 1.4rem;
+
+$border-radius: 8px;
+$element-padding: 10px 15px;
+$card-padding: 30px;
+$gap: 10px;
+
+$transition: 0.3s ease-in-out;
+
+// Тени
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+$shadow-accent: 0 0 12px rgba(197, 232, 74, 0.3);
+
+// ============================================
+// Dark Theme
+// ============================================
+
+$dark-accent: #c5e84a; // Лаймовый акцент (было #d3ff01)
+$dark-accent-hover: #dcf06d; // Светлее для hover
+$dark-accent-muted: #3a4a1a; // Приглушенный для фона
+
+$dark-text-primary: #f5f5f5; // Основной текст (было white)
+$dark-text-secondary: #a8a8b5; // Второстепенный текст
+$dark-text-muted: #6b6b7a; // Плейсхолдеры, подписи
+
+$dark-bg-primary: #1e1e24; // Основной фон (было #1a1a1a)
+$dark-bg-secondary: #15151a; // Для сайдбара/модалок
+$dark-card: #2c2c35; // Карточки (было #4d4d4d)
+$dark-card-hover: #353540; // Карточка при наведении
+
+$dark-border: #3d3d4a; // Границы (было white)
+$dark-border-light: #4a4a58; // Светлая граница
+
+// ============================================
+// Light Theme
+// ============================================
+
+$light-accent: #c5e84a; // Тот же лаймовый акцент
+$light-accent-hover: #dcf06d;
+$light-accent-muted: #f0f7e0;
+
+$light-text-primary: #2a2a2e; // Темно-серый, почти черный
+$light-text-secondary: #6b6b7a; // Серый для подписей
+$light-text-muted: #a0a0ab; // Светло-серый
+
+$light-bg-primary: #fafafc; // Почти белый с холодным подтоном
+$light-bg-secondary: #f0f0f5; // Чуть темнее для контраста
+$light-card: #ffffff; // Белые карточки
+$light-card-hover: #f8f8fa; // Карточка при наведении
+
+$light-border: #e4e4ec; // Мягкая граница
+$light-border-light: #eeeef4;
+
+$success: #7ec8a3;
+$warning: #f5a97f;
+$error: #ed8796;
