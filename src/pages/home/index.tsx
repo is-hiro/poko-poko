@@ -10,17 +10,15 @@ export default function Home() {
     <div>
       <Piko mood="excited" />
       <h2>
-        {mode === 'work' && '🍅 Работа'}
-        {mode === 'shortBreak' && '☕ Короткий перерыв'}
-        {mode === 'longBreak' && '🎮 Длинный перерыв'}
+        {mode === 'work' && '🍅'}
+        {mode === 'shortBreak' && '☕'}
+        {mode === 'longBreak' && '🎮'}
       </h2>
 
       <h1>{formattedTime}</h1>
 
-      {/* Прогресс */}
       <progress value={progress} max={100} style={{ width: '100%' }} />
 
-      {/* Кнопки */}
       <div>
         {!isActive ? (
           <button onClick={start}>
@@ -36,8 +34,7 @@ export default function Home() {
         </button>
       </div>
 
-      {/* Статистика */}
-      <p>🍅 Помидоров: {sessionsCompleted}</p>
+      <p>🍅: {sessionsCompleted}</p>
     </div>
   );
 }

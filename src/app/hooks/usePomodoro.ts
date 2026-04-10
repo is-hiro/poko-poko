@@ -1,9 +1,8 @@
-// hooks/usePomodoro.ts
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSound } from 'react-sounds';
 
 // ============================================
-// Типы и интерфейсы
+// types
 // ============================================
 
 export type PomodoroMode = 'work' | 'shortBreak' | 'longBreak';
@@ -38,7 +37,7 @@ export interface UsePomodoroOptions {
 }
 
 export interface UsePomodoroReturn {
-  // Состояния
+  // states
   mode: PomodoroMode;
   timeLeft: number;
   formattedTime: string;
@@ -48,7 +47,7 @@ export interface UsePomodoroReturn {
   history: PomodoroHistoryItem[];
   progress: number;
 
-  // Методы управления
+  // methods
   start: () => void;
   pause: () => void;
   reset: () => void;
@@ -57,23 +56,23 @@ export interface UsePomodoroReturn {
   setShortBreakMode: () => void;
   setLongBreakMode: () => void;
 
-  // Конфиг
+  // config
   config: PomodoroConfig;
 }
 
 // ============================================
-// Конфиг по умолчанию
+// default config
 // ============================================
 
 const DEFAULT_CONFIG: PomodoroConfig = {
-  work: 0.5 * 60, // 25 минут в секундах - 25 * 60
-  shortBreak: 5 * 60, // 5 минут - 5 * 60
-  longBreak: 15 * 60, // 15 минут - 15 * 60
-  sessionsUntilLongBreak: 4, // после 4х помодоро длинный перерыв
+  work: 0.5 * 60, // 25m - 25 * 60
+  shortBreak: 5 * 60, // 5m - 5 * 60
+  longBreak: 15 * 60, // 15m - 15 * 60
+  sessionsUntilLongBreak: 4, // after 4 pomodoros there is a long break
 };
 
 // ============================================
-// Хук
+// hook
 // ============================================
 
 export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn => {
@@ -86,7 +85,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
     autoStartPomodoros = false,
   } = options;
 
-  // Состояния
+  // states
   const [mode, setMode] = useState<PomodoroMode>('work');
   const [timeLeft, setTimeLeft] = useState<number>(DEFAULT_CONFIG.work);
   const [isActive, setIsActive] = useState<boolean>(false);
@@ -94,17 +93,17 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
   const [totalTimeSpent, setTotalTimeSpent] = useState<number>(0);
   const [history, setHistory] = useState<PomodoroHistoryItem[]>([]);
 
-  // Sounds
+  // sounds
   const { play: TickPlay } = useSound('ui/copy');
   const { play: FinishNotificationPlay } = useSound('notification/success');
   const { play: PopSoundStartPlay } = useSound('ui/pop_open');
   const { play: PopSoundStopPlay } = useSound('ui/pop_close');
 
-  // Refs
+  // refs
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // ============================================
-  // Получить время для режима
+  // get mode time
   // ============================================
   const getModeTime = useCallback((modeType: PomodoroMode): number => {
     switch (modeType) {
@@ -120,7 +119,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
   }, []);
 
   // ============================================
-  // Сменить режим
+  // change mode
   // ============================================
   const changeMode = useCallback(
     (newMode: PomodoroMode, options?: { silent?: boolean; saveToHistory?: boolean }) => {
@@ -158,19 +157,19 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
   );
 
   // ============================================
-  // Завершение сессии
+  // finish session
   // ============================================
   const handleSessionComplete = useCallback(() => {
     setIsActive(false);
 
     FinishNotificationPlay();
 
-    // Логика для разных режимов
+    // specific logic for mode
     if (mode === 'work') {
       const newSessionsCount = sessionsCompleted + 1;
       setSessionsCompleted(newSessionsCount);
 
-      // Определяем следующий перерыв
+      // let's determine the next break
       const isLongBreak = newSessionsCount % DEFAULT_CONFIG.sessionsUntilLongBreak === 0;
       const nextMode: PomodoroMode = isLongBreak ? 'longBreak' : 'shortBreak';
 
@@ -182,7 +181,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
         nextMode,
       });
     } else {
-      // Завершился перерыв -> начинаем работу
+      // break is over -> let's start working
       changeMode('work', { silent: false });
 
       onComplete?.({
@@ -193,7 +192,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
   }, [mode, sessionsCompleted, soundEnabled, changeMode, onComplete]);
 
   // ============================================
-  // Тик таймера (отдельный эффект)
+  // timer
   // ============================================
   useEffect(() => {
     if (isActive && timeLeft > 0) {
@@ -220,7 +219,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
   }, [isActive, timeLeft, mode, soundEnabled, onTick, handleSessionComplete]);
 
   // ============================================
-  // Управление таймером
+  // timer controls
   // ============================================
   const start = useCallback((): void => {
     PopSoundStartPlay({ volume: 0.2 });
@@ -243,29 +242,26 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
   }, [handleSessionComplete]);
 
   // ============================================
-  // Ручная смена режима
+  // manual mode change
   // ============================================
   const setWorkMode = useCallback((): void => changeMode('work'), [changeMode]);
   const setShortBreakMode = useCallback((): void => changeMode('shortBreak'), [changeMode]);
   const setLongBreakMode = useCallback((): void => changeMode('longBreak'), [changeMode]);
 
   // ============================================
-  // Progress (0-100)
+  // progress (0-100)
   // ============================================
   const progress = ((getModeTime(mode) - timeLeft) / getModeTime(mode)) * 100;
 
   // ============================================
-  // Форматирование времени MM:SS
+  // MM:SS time formatting
   // ============================================
   const formattedTime = `${Math.floor(timeLeft / 60)
     .toString()
     .padStart(2, '0')}:${(timeLeft % 60).toString().padStart(2, '0')}`;
 
-  // ============================================
-  // Возврат
-  // ============================================
   return {
-    // Состояния
+    // states
     mode,
     timeLeft,
     formattedTime,
@@ -275,7 +271,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
     history,
     progress,
 
-    // Методы управления
+    // control methods
     start,
     pause,
     reset,
@@ -284,7 +280,7 @@ export const usePomodoro = (options: UsePomodoroOptions = {}): UsePomodoroReturn
     setShortBreakMode,
     setLongBreakMode,
 
-    // Конфиг
+    // config
     config: DEFAULT_CONFIG,
   };
 };
